@@ -51,6 +51,23 @@
                             <a href="{{ route('teacher.sections') }}"><i class="ti-layers"></i><span class="right-nav-text">فصولي</span></a>
                         </li>
                     @endif
+
+                    @if (auth()->user()->hasRole(\App\User::ROLE_ADMIN, \App\User::ROLE_TEACHER))
+                        <!-- Attendance (admin: all sections, teacher: own sections) -->
+                        @php($attendanceOpen = request()->routeIs('attendance.*'))
+                        <li>
+                            <a href="javascript:void(0);" data-toggle="collapse" data-target="#attendance-menu"
+                                aria-expanded="{{ $attendanceOpen ? 'true' : 'false' }}">
+                                <div class="pull-left"><i class="ti-check-box"></i><span class="right-nav-text">الحضور والغياب</span></div>
+                                <div class="pull-right"><i class="ti-plus"></i></div>
+                                <div class="clearfix"></div>
+                            </a>
+                            <ul id="attendance-menu" class="collapse {{ $attendanceOpen ? 'show' : '' }}" data-parent="#sidebarnav">
+                                <li><a href="{{ route('attendance.index') }}">تسجيل الحضور</a></li>
+                                <li><a href="{{ route('attendance.report') }}">التقرير الشهري</a></li>
+                            </ul>
+                        </li>
+                    @endif
                 </ul>
             </div>
         </div>

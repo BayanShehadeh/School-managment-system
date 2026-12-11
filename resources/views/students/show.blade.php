@@ -31,6 +31,7 @@
             <div class="card-body">
                 <h5 class="card-title">البيانات الدراسية</h5>
                 @include('students.partials.class-info', ['student' => $student])
+                @include('attendance.partials.student-summary', ['student' => $student])
             </div>
         </div>
     </div>

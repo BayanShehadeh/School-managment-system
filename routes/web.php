@@ -43,7 +43,10 @@ Route::middleware('auth')->group(function () {
 
     // Teacher: library uploads, timetable
     Route::middleware('role:admin,teacher')->group(function () {
-        //
+        // Teachers are further limited to their own sections inside the controller.
+        Route::get('attendance', 'AttendanceController@index')->name('attendance.index');
+        Route::post('attendance', 'AttendanceController@store')->name('attendance.store');
+        Route::get('attendance/report', 'AttendanceController@report')->name('attendance.report');
     });
 
     // Teacher portal

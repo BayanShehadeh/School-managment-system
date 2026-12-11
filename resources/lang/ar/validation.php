@@ -15,6 +15,7 @@ return [
     ],
     'date' => 'حقل :attribute ليس تاريخاً صحيحاً.',
     'before' => 'حقل :attribute يجب أن يكون تاريخاً قبل :date.',
+    'before_or_equal' => 'حقل :attribute يجب أن يكون تاريخاً قبل أو يساوي :date.',
     'in' => 'قيمة :attribute المختارة غير صحيحة.',
     'array' => 'حقل :attribute يجب أن يكون قائمة.',
     'integer' => 'حقل :attribute يجب أن يكون رقماً صحيحاً.',
@@ -30,6 +31,9 @@ return [
         ],
         'birth_date' => [
             'before' => 'تاريخ الميلاد يجب أن يكون قبل اليوم.',
+        ],
+        'date' => [
+            'before_or_equal' => 'لا يمكن تسجيل الحضور لتاريخ مستقبلي.',
         ],
     ],
 
@@ -54,5 +58,9 @@ return [
         'job' => 'المهنة',
         'birth_date' => 'تاريخ الميلاد',
         'admission_date' => 'تاريخ الالتحاق',
+        'date' => 'التاريخ',
+        'attendance' => 'الحضور',
+        'attendance.*.status' => 'حالة الحضور',
+        'attendance.*.note' => 'الملاحظة',
     ],
 ];

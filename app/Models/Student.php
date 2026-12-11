@@ -44,6 +44,11 @@ class Student extends Model
         return $this->belongsTo(Section::class);
     }
 
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class);
+    }
+
     public function getGenderNameAttribute()
     {
         return self::GENDERS[$this->gender] ?? $this->gender;

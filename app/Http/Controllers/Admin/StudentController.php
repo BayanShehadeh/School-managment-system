@@ -51,7 +51,9 @@ class StudentController extends Controller
 
     public function show(Student $student)
     {
-        $student->load('user', 'guardian.user', 'grade', 'classroom', 'section.teachers.user');
+        $student->load(['user', 'guardian.user', 'grade', 'classroom', 'section.teachers.user', 'attendances' => function ($q) {
+            $q->where('date', '>=', today()->startOfMonth()->toDateString());
+        }]);
 
         return view('students.show', compact('student'));
     }

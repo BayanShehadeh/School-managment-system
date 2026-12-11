@@ -46,18 +46,25 @@ class DashboardController extends Controller
         if ($user->hasRole(User::ROLE_PARENT)) {
             $guardian = $user->guardian;
             $children = $guardian
-                ? $guardian->students()->with('user', 'grade', 'classroom', 'section.teachers.user')->get()
+                ? $guardian->students()->with(['user', 'grade', 'classroom', 'section.teachers.user', 'attendances' => $this->thisMonth()])->get()
                 : collect();
 
             return view('dashboard.parent', compact('guardian', 'children'));
         }
 
         if ($user->hasRole(User::ROLE_STUDENT)) {
-            $student = optional($user->student)->load('guardian.user', 'grade', 'classroom', 'section.teachers.user');
+            $student = optional($user->student)->load(['guardian.user', 'grade', 'classroom', 'section.teachers.user', 'attendances' => $this->thisMonth()]);
 
             return view('dashboard.student', compact('student'));
         }
 
         return view('dashboard.general');
+    }
+
+    private function thisMonth()
+    {
+        return function ($query) {
+            $query->where('date', '>=', today()->startOfMonth()->toDateString());
+        };
     }
 }

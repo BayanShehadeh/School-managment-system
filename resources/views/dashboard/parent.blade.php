@@ -31,6 +31,7 @@
                 <div class="card-body">
                     <h5 class="card-title">{{ $student->user->name }}</h5>
                     @include('students.partials.class-info', ['student' => $student])
+                    @include('attendance.partials.student-summary', ['student' => $student])
                 </div>
             </div>
         </div>

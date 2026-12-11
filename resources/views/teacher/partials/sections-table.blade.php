@@ -12,6 +12,7 @@
                     <th>عدد الطلاب</th>
                     @if ($showColleagues)<th>معلمون آخرون في الفصل</th>@endif
                     <th>الحالة</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -31,6 +32,9 @@
                             @else
                                 <span class="badge badge-secondary">غير نشط</span>
                             @endif
+                        </td>
+                        <td class="text-nowrap">
+                            <a href="{{ route('attendance.index', ['section_id' => $section->id]) }}" class="btn btn-sm btn-outline-success"><i class="fa fa-check-square-o"></i> تسجيل الحضور</a>
                         </td>
                     </tr>
                 @endforeach
