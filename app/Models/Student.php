@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\User;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
@@ -64,19 +64,14 @@ class Student extends Model
      */
     public function scopeWithBalance($query)
     {
-        if (is_null($query->getQuery()->columns)) {
-            $query->select('students.*');
-        }
-
-        return $query
-            ->selectSub(StudentFee::selectRaw('coalesce(sum(amount), 0)')->whereColumn('student_id', 'students.id'), 'total_fees')
-            ->selectSub(Payment::selectRaw('coalesce(sum(amount), 0)')->whereColumn('student_id', 'students.id'), 'total_paid');
+        return $query->withSum('charges as total_fees', 'amount')->withSum('payments as total_paid', 'amount');
     }
 
     public function getBalanceAttribute()
     {
-        $fees = $this->total_fees ?? $this->charges()->sum('amount');
-        $paid = $this->total_paid ?? $this->payments()->sum('amount');
+        // use the withBalance() sums when loaded (null = no rows), otherwise query
+        $fees = array_key_exists('total_fees', $this->attributes) ? $this->total_fees : $this->charges()->sum('amount');
+        $paid = array_key_exists('total_paid', $this->attributes) ? $this->total_paid : $this->payments()->sum('amount');
 
         return round((float) $fees - (float) $paid, 2);
     }

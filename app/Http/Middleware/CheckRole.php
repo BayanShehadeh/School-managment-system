@@ -3,13 +3,15 @@
 namespace App\Http\Middleware;
 
 use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class CheckRole
 {
     /**
      * Usage: ->middleware('role:admin,accountant')
      */
-    public function handle($request, Closure $next, ...$roles)
+    public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         abort_unless($request->user() && $request->user()->hasRole(...$roles), 403);
 

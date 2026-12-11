@@ -6,7 +6,7 @@ use App\Models\Fee;
 use App\Models\Grade;
 use App\Models\Payment;
 use App\Models\Student;
-use App\User;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

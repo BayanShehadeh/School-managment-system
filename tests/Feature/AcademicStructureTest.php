@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Models\Classroom;
 use App\Models\Grade;
 use App\Models\Section;
-use App\User;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -20,7 +20,7 @@ class AcademicStructureTest extends TestCase
 
     public function test_pages_render_for_admin()
     {
-        $this->seed(\AcademicStructureSeeder::class);
+        $this->seed(\Database\Seeders\AcademicStructureSeeder::class);
         $admin = $this->admin();
 
         foreach (['grades.index', 'classrooms.index', 'sections.index'] as $route) {

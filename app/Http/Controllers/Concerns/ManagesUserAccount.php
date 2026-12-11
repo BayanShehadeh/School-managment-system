@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Concerns;
 
-use App\User;
+use App\Models\User;
 use Illuminate\Validation\Rule;
 
 /**

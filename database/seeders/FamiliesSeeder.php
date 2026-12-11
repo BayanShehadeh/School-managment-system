@@ -1,7 +1,9 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Models\Section;
-use App\User;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class FamiliesSeeder extends Seeder

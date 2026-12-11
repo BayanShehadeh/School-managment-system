@@ -22,7 +22,7 @@
                 <h5 class="card-title">المستخدمون حسب الدور</h5>
                 <table class="table table-bordered mb-0">
                     <tbody>
-                        @foreach (\App\User::ROLES as $role => $name)
+                        @foreach (\App\Models\User::ROLES as $role => $name)
                             <tr>
                                 <td>{{ $name }}</td>
                                 <td class="text-center" style="width:100px">{{ $usersByRole[$role] ?? 0 }}</td>

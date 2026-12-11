@@ -9,7 +9,7 @@ use App\Models\Payment;
 use App\Models\Section;
 use App\Models\Student;
 use App\Models\Teacher;
-use App\User;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller

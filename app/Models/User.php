@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -31,23 +31,28 @@ class User extends Authenticatable
         'password', 'remember_token',
     ];
 
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            // plain passwords are hashed (bcrypt) automatically on save
+            'password' => 'hashed',
+        ];
+    }
 
     public function guardian()
     {
-        return $this->hasOne(\App\Models\Guardian::class);
+        return $this->hasOne(Guardian::class);
     }
 
     public function student()
     {
-        return $this->hasOne(\App\Models\Student::class);
+        return $this->hasOne(Student::class);
     }
 
     public function teacher()
     {
-        return $this->hasOne(\App\Models\Teacher::class);
+        return $this->hasOne(Teacher::class);
     }
 
     public function hasRole(...$roles)
@@ -63,10 +68,5 @@ class User extends Authenticatable
     public function getRoleNameAttribute()
     {
         return self::ROLES[$this->role] ?? $this->role;
-    }
-
-    public function setPasswordAttribute($value)
-    {
-        $this->attributes['password'] = \Illuminate\Support\Facades\Hash::needsRehash($value) ? bcrypt($value) : $value;
     }
 }

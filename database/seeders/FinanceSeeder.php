@@ -1,9 +1,11 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Models\Fee;
 use App\Models\Grade;
 use App\Models\Student;
-use App\User;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class FinanceSeeder extends Seeder

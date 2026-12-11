@@ -1,8 +1,10 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Models\Attendance;
 use App\Models\Student;
-use App\User;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class AttendanceSeeder extends Seeder

@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Models\Grade;
 use Illuminate\Database\Seeder;
 

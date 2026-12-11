@@ -58,7 +58,7 @@
                         </li>
                     @endif
 
-                    @if (auth()->user()->hasRole(\App\User::ROLE_TEACHER))
+                    @if (auth()->user()->hasRole(\App\Models\User::ROLE_TEACHER))
                         <li class="mt-10 mb-10 text-muted pl-4 font-medium menu-title">المعلم</li>
 
                         <li class="{{ request()->routeIs('teacher.sections') ? 'active' : '' }}">
@@ -66,7 +66,7 @@
                         </li>
                     @endif
 
-                    @if (auth()->user()->hasRole(\App\User::ROLE_ADMIN, \App\User::ROLE_ACCOUNTANT))
+                    @if (auth()->user()->hasRole(\App\Models\User::ROLE_ADMIN, \App\Models\User::ROLE_ACCOUNTANT))
                         <!-- Finance -->
                         @php($financeOpen = request()->routeIs('finance.*'))
                         <li>
@@ -84,7 +84,7 @@
                         </li>
                     @endif
 
-                    @if (auth()->user()->hasRole(\App\User::ROLE_ADMIN, \App\User::ROLE_TEACHER))
+                    @if (auth()->user()->hasRole(\App\Models\User::ROLE_ADMIN, \App\Models\User::ROLE_TEACHER))
                         <!-- Attendance (admin: all sections, teacher: own sections) -->
                         @php($attendanceOpen = request()->routeIs('attendance.*'))
                         <li>

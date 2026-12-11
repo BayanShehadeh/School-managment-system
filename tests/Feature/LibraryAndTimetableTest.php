@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Models\Grade;
 use App\Models\LibraryFile;
 use App\Models\TimetableEntry;
-use App\User;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
