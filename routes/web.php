@@ -16,7 +16,7 @@ Route::redirect('/', '/dashboard');
 
 Route::middleware('auth')->group(function () {
 
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', 'DashboardController')->name('dashboard');
 
     // Admin: academic structure, students, teachers, users
     Route::middleware('role:admin')->group(function () {
@@ -42,6 +42,11 @@ Route::middleware('auth')->group(function () {
     // Teacher: library uploads, timetable
     Route::middleware('role:admin,teacher')->group(function () {
         //
+    });
+
+    // Teacher portal
+    Route::middleware('role:teacher')->prefix('teacher')->name('teacher.')->namespace('Teacher')->group(function () {
+        Route::get('sections', 'SectionController@index')->name('sections');
     });
 
     // Parent portal

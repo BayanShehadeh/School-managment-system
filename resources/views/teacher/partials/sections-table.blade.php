@@ -1,0 +1,38 @@
+@if ($sections->isEmpty())
+    <p class="text-muted mb-0">لم يتم تعيين أي فصل لك بعد.</p>
+@else
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>المرحلة</th>
+                    <th>الصف</th>
+                    <th>الفصل</th>
+                    @if ($showColleagues)<th>معلمون آخرون في الفصل</th>@endif
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($sections as $section)
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+                        <td>{{ $section->grade->name }}</td>
+                        <td>{{ $section->classroom->name }}</td>
+                        <td>{{ $section->name }}</td>
+                        @if ($showColleagues)
+                            <td>{{ $section->teachers->where('user_id', '!=', auth()->id())->pluck('user.name')->implode('، ') ?: '—' }}</td>
+                        @endif
+                        <td>
+                            @if ($section->status)
+                                <span class="badge badge-success">نشط</span>
+                            @else
+                                <span class="badge badge-secondary">غير نشط</span>
+                            @endif
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+@endif

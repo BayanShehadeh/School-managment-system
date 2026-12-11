@@ -33,6 +33,14 @@
                             <a href="{{ route('teachers.index') }}"><i class="ti-user"></i><span class="right-nav-text">المعلمون</span></a>
                         </li>
                     @endif
+
+                    @if (auth()->user()->hasRole(\App\User::ROLE_TEACHER))
+                        <li class="mt-10 mb-10 text-muted pl-4 font-medium menu-title">المعلم</li>
+
+                        <li class="{{ request()->routeIs('teacher.sections') ? 'active' : '' }}">
+                            <a href="{{ route('teacher.sections') }}"><i class="ti-layers"></i><span class="right-nav-text">فصولي</span></a>
+                        </li>
+                    @endif
                 </ul>
             </div>
         </div>
