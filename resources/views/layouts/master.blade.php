@@ -36,6 +36,8 @@
 
             @yield('page-header')
 
+            @include('layouts.alerts')
+
             @yield('content')
 
             <!--=================================

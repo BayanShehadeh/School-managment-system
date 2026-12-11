@@ -20,7 +20,14 @@ Route::middleware('auth')->group(function () {
 
     // Admin: academic structure, students, teachers, users
     Route::middleware('role:admin')->group(function () {
-        //
+
+        // Academic structure: grades (المراحل) > classrooms (الصفوف) > sections (الفصول)
+        Route::namespace('Academic')->group(function () {
+            Route::resource('grades', 'GradeController')->only(['index', 'store', 'update', 'destroy']);
+            Route::get('grades/{grade}/classrooms', 'ClassroomController@byGrade')->name('grades.classrooms');
+            Route::resource('classrooms', 'ClassroomController')->only(['index', 'store', 'update', 'destroy']);
+            Route::resource('sections', 'SectionController')->only(['index', 'store', 'update', 'destroy']);
+        });
     });
 
     // Admin + Accountant: fees & payments

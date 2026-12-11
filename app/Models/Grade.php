@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * مرحلة دراسية (ابتدائية، متوسطة، ثانوية...)
+ */
+class Grade extends Model
+{
+    protected $fillable = ['name', 'notes'];
+
+    public function classrooms()
+    {
+        return $this->hasMany(Classroom::class);
+    }
+
+    public function sections()
+    {
+        return $this->hasMany(Section::class);
+    }
+}
