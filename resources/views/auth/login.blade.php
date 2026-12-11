@@ -17,7 +17,8 @@
                     <div class="col-lg-4 col-md-6 login-fancy-bg bg"
                         style="background-image: url({{ URL::asset('assets/images/login-inner-bg.jpg') }});">
                         <div class="login-fancy">
-                            <h2 class="text-white mb-20">نظام إدارة المدرسة</h2>
+                            <div class="bg-white rounded d-inline-block p-2 mb-20">@include('layouts.brand', ['height' => '60px'])</div>
+                            <h2 class="text-white mb-20">{{ config('app.name') }}</h2>
                             <p class="mb-50 text-white">منصة متكاملة للإدارة والمعلمين والطلاب وأولياء الأمور.</p>
                         </div>
                     </div>

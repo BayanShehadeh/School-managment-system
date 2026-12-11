@@ -15,6 +15,9 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // School logo, relative to public/. While the file is missing the name is shown as text.
+    'logo' => env('APP_LOGO', 'assets/images/logo.png'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

@@ -1,8 +1,9 @@
 <!-- Title -->
-<title>@yield("title")</title>
+<title>@hasSection("title")@yield("title") | @endif{{ config("app.name") }}</title>
 
 <!-- Favicon -->
-<link rel="shortcut icon" href="{{ URL::asset('assets/images/favicon.ico') }}" type="image/x-icon" />
+@php($favicon = file_exists(public_path(config('app.logo'))) ? config('app.logo') : 'assets/images/favicon.ico')
+<link rel="shortcut icon" href="{{ asset($favicon) }}" />
 
 <!-- Font -->
 <link rel="stylesheet"
