@@ -38,6 +38,7 @@
                                                     <th>اسم الفصل</th>
                                                     <th>الصف</th>
                                                     <th>المعلمون</th>
+                                                    <th>الطلاب</th>
                                                     <th>الحالة</th>
                                                     <th>العمليات</th>
                                                 </tr>
@@ -49,6 +50,7 @@
                                                         <td>{{ $section->name }}</td>
                                                         <td>{{ $section->classroom->name }}</td>
                                                         <td>{{ $section->teachers->pluck('user.name')->implode('، ') ?: '—' }}</td>
+                                                        <td><a href="{{ route('students.index', ['section_id' => $section->id]) }}">{{ $section->students_count }}</a></td>
                                                         <td>
                                                             @if ($section->status)
                                                                 <span class="badge badge-success">نشط</span>

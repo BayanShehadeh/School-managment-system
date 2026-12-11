@@ -31,6 +31,8 @@ Route::middleware('auth')->group(function () {
 
         Route::namespace('Admin')->group(function () {
             Route::resource('teachers', 'TeacherController')->except(['show']);
+            Route::resource('guardians', 'GuardianController');
+            Route::resource('students', 'StudentController');
         });
     });
 

@@ -32,6 +32,16 @@
                         <li class="{{ request()->routeIs('teachers.*') ? 'active' : '' }}">
                             <a href="{{ route('teachers.index') }}"><i class="ti-user"></i><span class="right-nav-text">المعلمون</span></a>
                         </li>
+
+                        <!-- Guardians -->
+                        <li class="{{ request()->routeIs('guardians.*') ? 'active' : '' }}">
+                            <a href="{{ route('guardians.index') }}"><i class="ti-id-badge"></i><span class="right-nav-text">أولياء الأمور</span></a>
+                        </li>
+
+                        <!-- Students -->
+                        <li class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
+                            <a href="{{ route('students.index') }}"><i class="ti-face-smile"></i><span class="right-nav-text">الطلاب</span></a>
+                        </li>
                     @endif
 
                     @if (auth()->user()->hasRole(\App\User::ROLE_TEACHER))

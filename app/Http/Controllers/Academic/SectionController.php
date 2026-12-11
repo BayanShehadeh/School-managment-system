@@ -13,7 +13,7 @@ class SectionController extends Controller
     public function index()
     {
         $grades = Grade::with(['classrooms', 'sections' => function ($query) {
-            $query->with('classroom', 'teachers.user')->orderBy('classroom_id')->orderBy('name');
+            $query->with('classroom', 'teachers.user')->withCount('students')->orderBy('classroom_id')->orderBy('name');
         }])->orderBy('id')->get();
 
         return view('academic.sections.index', compact('grades'));
@@ -28,13 +28,23 @@ class SectionController extends Controller
 
     public function update(Request $request, Section $section)
     {
-        $section->update($this->validated($request, $section));
+        $data = $this->validated($request, $section);
+
+        if ($data['classroom_id'] != $section->classroom_id && $section->students()->exists()) {
+            return back()->with('error', 'لا يمكن نقل الفصل إلى صف آخر لوجود طلاب مسجلين فيه');
+        }
+
+        $section->update($data);
 
         return back()->with('success', 'تم تعديل الفصل بنجاح');
     }
 
     public function destroy(Section $section)
     {
+        if ($section->students()->exists()) {
+            return back()->with('error', 'لا يمكن حذف الفصل لوجود طلاب مسجلين فيه');
+        }
+
         $section->delete();
 
         return back()->with('success', 'تم حذف الفصل بنجاح');

@@ -35,6 +35,16 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
+    public function guardian()
+    {
+        return $this->hasOne(\App\Models\Guardian::class);
+    }
+
+    public function student()
+    {
+        return $this->hasOne(\App\Models\Student::class);
+    }
+
     public function teacher()
     {
         return $this->hasOne(\App\Models\Teacher::class);

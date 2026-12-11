@@ -14,6 +14,7 @@ return [
         'numeric' => 'حقل :attribute يجب ألا يقل عن :min.',
     ],
     'date' => 'حقل :attribute ليس تاريخاً صحيحاً.',
+    'before' => 'حقل :attribute يجب أن يكون تاريخاً قبل :date.',
     'in' => 'قيمة :attribute المختارة غير صحيحة.',
     'array' => 'حقل :attribute يجب أن يكون قائمة.',
     'integer' => 'حقل :attribute يجب أن يكون رقماً صحيحاً.',
@@ -23,6 +24,12 @@ return [
     'custom' => [
         'classroom_id' => [
             'exists' => 'الصف المختار لا يتبع المرحلة المحددة.',
+        ],
+        'section_id' => [
+            'exists' => 'الفصل المختار لا يتبع الصف المحدد.',
+        ],
+        'birth_date' => [
+            'before' => 'تاريخ الميلاد يجب أن يكون قبل اليوم.',
         ],
     ],
 
@@ -41,5 +48,11 @@ return [
         'address' => 'العنوان',
         'sections' => 'الفصول',
         'sections.*' => 'الفصل',
+        'guardian_id' => 'ولي الأمر',
+        'section_id' => 'الفصل',
+        'national_id' => 'رقم الهوية',
+        'job' => 'المهنة',
+        'birth_date' => 'تاريخ الميلاد',
+        'admission_date' => 'تاريخ الالتحاق',
     ],
 ];

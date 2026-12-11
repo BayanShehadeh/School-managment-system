@@ -16,6 +16,11 @@ class Grade extends Model
         return $this->hasMany(Classroom::class);
     }
 
+    public function students()
+    {
+        return $this->hasMany(Student::class);
+    }
+
     public function sections()
     {
         return $this->hasMany(Section::class);

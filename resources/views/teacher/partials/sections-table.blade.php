@@ -9,6 +9,7 @@
                     <th>المرحلة</th>
                     <th>الصف</th>
                     <th>الفصل</th>
+                    <th>عدد الطلاب</th>
                     @if ($showColleagues)<th>معلمون آخرون في الفصل</th>@endif
                     <th>الحالة</th>
                 </tr>
@@ -20,6 +21,7 @@
                         <td>{{ $section->grade->name }}</td>
                         <td>{{ $section->classroom->name }}</td>
                         <td>{{ $section->name }}</td>
+                        <td>{{ $section->students_count }}</td>
                         @if ($showColleagues)
                             <td>{{ $section->teachers->where('user_id', '!=', auth()->id())->pluck('user.name')->implode('، ') ?: '—' }}</td>
                         @endif

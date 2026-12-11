@@ -22,24 +22,7 @@
             <div class="card card-statistics">
                 <div class="card-body">
                     <h5 class="card-title">بيانات الحساب</h5>
-                    <div class="form-row">
-                        <div class="form-group col-md-4">
-                            <label>الاسم الكامل <span class="text-danger">*</span></label>
-                            <input type="text" name="name" class="form-control" required maxlength="100"
-                                value="{{ old('name', optional($teacher->user)->name) }}">
-                        </div>
-                        <div class="form-group col-md-4">
-                            <label>البريد الإلكتروني <span class="text-danger">*</span></label>
-                            <input type="email" name="email" class="form-control" required maxlength="191"
-                                value="{{ old('email', optional($teacher->user)->email) }}">
-                        </div>
-                        <div class="form-group col-md-4">
-                            <label>كلمة المرور @unless ($editing)<span class="text-danger">*</span>@endunless</label>
-                            <input type="password" name="password" class="form-control" minlength="8" autocomplete="new-password"
-                                @unless ($editing) required @endunless
-                                @if ($editing) placeholder="اتركها فارغة للإبقاء على الحالية" @endif>
-                        </div>
-                    </div>
+                    @include('partials.account-fields', ['user' => $teacher->user])
 
                     <h5 class="card-title mt-3">البيانات الوظيفية</h5>
                     <div class="form-row">

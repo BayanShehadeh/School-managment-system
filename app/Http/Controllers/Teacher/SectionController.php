@@ -14,7 +14,7 @@ class SectionController extends Controller
     {
         $teacher = $request->user()->teacher;
         $sections = $teacher
-            ? $teacher->sections()->with('grade', 'classroom', 'teachers.user')->orderBy('grade_id')->orderBy('classroom_id')->orderBy('name')->get()
+            ? $teacher->sections()->with('grade', 'classroom', 'teachers.user')->withCount('students')->orderBy('grade_id')->orderBy('classroom_id')->orderBy('name')->get()
             : collect();
 
         return view('teacher.sections', compact('teacher', 'sections'));
