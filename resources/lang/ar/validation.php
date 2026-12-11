@@ -18,6 +18,8 @@ return [
     'before_or_equal' => 'حقل :attribute يجب أن يكون تاريخاً قبل أو يساوي :date.',
     'in' => 'قيمة :attribute المختارة غير صحيحة.',
     'array' => 'حقل :attribute يجب أن يكون قائمة.',
+    'numeric' => 'حقل :attribute يجب أن يكون رقماً.',
+    'regex' => 'صيغة :attribute غير صحيحة.',
     'integer' => 'حقل :attribute يجب أن يكون رقماً صحيحاً.',
     'boolean' =>'حقل :attribute يجب أن يكون نعم أو لا.',
     'email' => 'حقل :attribute يجب أن يكون بريداً إلكترونياً صحيحاً.',
@@ -34,6 +36,12 @@ return [
         ],
         'date' => [
             'before_or_equal' => 'لا يمكن تسجيل الحضور لتاريخ مستقبلي.',
+        ],
+        'paid_at' => [
+            'before_or_equal' => 'لا يمكن تسجيل دفعة بتاريخ مستقبلي.',
+        ],
+        'academic_year' => [
+            'regex' => 'العام الدراسي يجب أن يكون بالصيغة 2025-2026.',
         ],
     ],
 
@@ -62,5 +70,11 @@ return [
         'attendance' => 'الحضور',
         'attendance.*.status' => 'حالة الحضور',
         'attendance.*.note' => 'الملاحظة',
+        'type' => 'النوع',
+        'amount' => 'المبلغ',
+        'academic_year' => 'العام الدراسي',
+        'paid_at' => 'تاريخ الدفع',
+        'method' => 'طريقة الدفع',
+        'reference' => 'رقم المرجع',
     ],
 ];

@@ -52,6 +52,24 @@
                         </li>
                     @endif
 
+                    @if (auth()->user()->hasRole(\App\User::ROLE_ADMIN, \App\User::ROLE_ACCOUNTANT))
+                        <!-- Finance -->
+                        @php($financeOpen = request()->routeIs('finance.*'))
+                        <li>
+                            <a href="javascript:void(0);" data-toggle="collapse" data-target="#finance-menu"
+                                aria-expanded="{{ $financeOpen ? 'true' : 'false' }}">
+                                <div class="pull-left"><i class="ti-money"></i><span class="right-nav-text">المالية</span></div>
+                                <div class="pull-right"><i class="ti-plus"></i></div>
+                                <div class="clearfix"></div>
+                            </a>
+                            <ul id="finance-menu" class="collapse {{ $financeOpen ? 'show' : '' }}" data-parent="#sidebarnav">
+                                <li><a href="{{ route('finance.fees.index') }}">الرسوم الدراسية</a></li>
+                                <li><a href="{{ route('finance.accounts.index') }}">حسابات الطلاب</a></li>
+                                <li><a href="{{ route('finance.payments.index') }}">المدفوعات</a></li>
+                            </ul>
+                        </li>
+                    @endif
+
                     @if (auth()->user()->hasRole(\App\User::ROLE_ADMIN, \App\User::ROLE_TEACHER))
                         <!-- Attendance (admin: all sections, teacher: own sections) -->
                         @php($attendanceOpen = request()->routeIs('attendance.*'))

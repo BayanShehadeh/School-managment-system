@@ -37,8 +37,15 @@ Route::middleware('auth')->group(function () {
     });
 
     // Admin + Accountant: fees & payments
-    Route::middleware('role:admin,accountant')->group(function () {
-        //
+    Route::middleware('role:admin,accountant')->prefix('finance')->name('finance.')->namespace('Finance')->group(function () {
+        Route::resource('fees', 'FeeController')->except(['show']);
+        Route::post('fees/{fee}/apply', 'FeeController@apply')->name('fees.apply');
+        Route::get('accounts', 'AccountController@index')->name('accounts.index');
+        Route::get('accounts/{student}', 'AccountController@show')->name('accounts.show');
+        Route::post('accounts/{student}/payments', 'PaymentController@store')->name('payments.store');
+        Route::get('payments', 'PaymentController@index')->name('payments.index');
+        Route::get('payments/{payment}', 'PaymentController@show')->name('payments.show');
+        Route::delete('payments/{payment}', 'PaymentController@destroy')->name('payments.destroy');
     });
 
     // Teacher: library uploads, timetable

@@ -16,6 +16,11 @@ class Classroom extends Model
         return $this->belongsTo(Grade::class);
     }
 
+    public function fees()
+    {
+        return $this->hasMany(Fee::class);
+    }
+
     public function students()
     {
         return $this->hasMany(Student::class);

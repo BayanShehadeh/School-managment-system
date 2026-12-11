@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Classroom;
 use App\Models\Grade;
 use App\Models\Guardian;
+use App\Models\Payment;
 use App\Models\Section;
 use App\Models\Student;
 use App\Models\Teacher;
@@ -43,10 +44,25 @@ class DashboardController extends Controller
             return view('dashboard.teacher', compact('teacher', 'sections'));
         }
 
+        if ($user->hasRole(User::ROLE_ACCOUNTANT)) {
+            $students = Student::withBalance()->get();
+
+            return view('dashboard.accountant', [
+                'totals' => [
+                    'fees' => $students->sum('total_fees'),
+                    'paid' => $students->sum('total_paid'),
+                    'balance' => $students->sum('balance'),
+                    'today' => Payment::whereDate('paid_at', today())->sum('amount'),
+                ],
+                'dueCount' => $students->where('balance', '>', 0)->count(),
+                'recent' => Payment::with('student.user')->latest('id')->take(8)->get(),
+            ]);
+        }
+
         if ($user->hasRole(User::ROLE_PARENT)) {
             $guardian = $user->guardian;
             $children = $guardian
-                ? $guardian->students()->with(['user', 'grade', 'classroom', 'section.teachers.user', 'attendances' => $this->thisMonth()])->get()
+                ? $guardian->students()->withBalance()->with(['user', 'grade', 'classroom', 'section.teachers.user', 'attendances' => $this->thisMonth()])->get()
                 : collect();
 
             return view('dashboard.parent', compact('guardian', 'children'));

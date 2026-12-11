@@ -3,7 +3,7 @@
         <nav class="admin-header navbar navbar-default col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
             <!-- logo -->
             <div class="text-left navbar-brand-wrapper">
-                <a class="navbar-brand brand-logo" href="{{ route('dashboard') }}">@include('layouts.brand', ['height' => '40px'])</a>
+                <a class="navbar-brand brand-logo" href="{{ route('dashboard') }}">@include('layouts.brand', ['height' => '55px'])</a>
                 <a class="navbar-brand brand-logo-mini" href="{{ route('dashboard') }}">@include('layouts.brand', ['mini' => true])</a>
             </div>
             <!-- Top bar left -->

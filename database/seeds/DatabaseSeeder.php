@@ -11,5 +11,6 @@ class DatabaseSeeder extends Seeder
         $this->call(TeachersSeeder::class);
         $this->call(FamiliesSeeder::class);
         $this->call(AttendanceSeeder::class);
+        $this->call(FinanceSeeder::class);
     }
 }

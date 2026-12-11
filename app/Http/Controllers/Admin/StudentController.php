@@ -43,7 +43,7 @@ class StudentController extends Controller
         $data = $this->validated($request);
 
         DB::transaction(function () use ($data) {
-            $this->createAccount($data, User::ROLE_STUDENT)->student()->create($data);
+            $this->createAccount($data, User::ROLE_STUDENT)->student()->create($data)->applyMatchingFees();
         });
 
         return redirect()->route('students.index')->with('success', 'تمت إضافة الطالب بنجاح');
@@ -70,6 +70,7 @@ class StudentController extends Controller
         DB::transaction(function () use ($data, $student) {
             $this->updateAccount($student->user, $data);
             $student->update($data);
+            $student->applyMatchingFees();
         });
 
         return redirect()->route('students.index')->with('success', 'تم تعديل بيانات الطالب بنجاح');

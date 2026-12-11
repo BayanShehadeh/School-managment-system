@@ -47,6 +47,10 @@ class ClassroomController extends Controller
 
     public function destroy(Classroom $classroom)
     {
+        if ($classroom->fees()->exists()) {
+            return back()->with('error', 'لا يمكن حذف الصف لوجود رسوم مرتبطة به');
+        }
+
         if ($classroom->sections()->exists()) {
             return back()->with('error', 'لا يمكن حذف الصف لوجود فصول مرتبطة به');
         }

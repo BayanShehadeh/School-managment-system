@@ -32,6 +32,10 @@ class GradeController extends Controller
 
     public function destroy(Grade $grade)
     {
+        if ($grade->fees()->exists()) {
+            return back()->with('error', 'لا يمكن حذف المرحلة لوجود رسوم مرتبطة بها');
+        }
+
         if ($grade->classrooms()->exists()) {
             return back()->with('error', 'لا يمكن حذف المرحلة لوجود صفوف مرتبطة بها');
         }

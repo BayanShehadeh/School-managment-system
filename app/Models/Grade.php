@@ -16,6 +16,11 @@ class Grade extends Model
         return $this->hasMany(Classroom::class);
     }
 
+    public function fees()
+    {
+        return $this->hasMany(Fee::class);
+    }
+
     public function students()
     {
         return $this->hasMany(Student::class);

@@ -18,6 +18,9 @@ return [
     // School logo, relative to public/. While the file is missing the name is shown as text.
     'logo' => env('APP_LOGO', 'assets/images/logo.png'),
 
+    // Currency label shown next to amounts.
+    'currency' => env('APP_CURRENCY', 'د.أ'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

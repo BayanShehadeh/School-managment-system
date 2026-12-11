@@ -32,6 +32,8 @@
                     <h5 class="card-title">{{ $student->user->name }}</h5>
                     @include('students.partials.class-info', ['student' => $student])
                     @include('attendance.partials.student-summary', ['student' => $student])
+                    <h6 class="mt-3 mb-1">الرسوم المدرسية</h6>
+                    <p class="mb-0">الرسوم: @money($student->total_fees) · المدفوع: @money($student->total_paid) · <strong class="{{ $student->balance > 0 ? 'text-danger' : 'text-success' }}">المتبقي: @money($student->balance)</strong></p>
                 </div>
             </div>
         </div>
