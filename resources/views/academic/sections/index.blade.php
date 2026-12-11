@@ -5,7 +5,7 @@
 @stop
 
 @section('page-header')
-    @include('academic.partials.page-header', ['title' => 'الفصول الدراسية'])
+    @include('partials.page-header', ['title' => 'الفصول الدراسية', 'parent' => 'الهيكل الأكاديمي'])
 @endsection
 
 @section('content')
@@ -37,6 +37,7 @@
                                                     <th>#</th>
                                                     <th>اسم الفصل</th>
                                                     <th>الصف</th>
+                                                    <th>المعلمون</th>
                                                     <th>الحالة</th>
                                                     <th>العمليات</th>
                                                 </tr>
@@ -47,6 +48,7 @@
                                                         <td>{{ $loop->iteration }}</td>
                                                         <td>{{ $section->name }}</td>
                                                         <td>{{ $section->classroom->name }}</td>
+                                                        <td>{{ $section->teachers->pluck('user.name')->implode('، ') ?: '—' }}</td>
                                                         <td>
                                                             @if ($section->status)
                                                                 <span class="badge badge-success">نشط</span>
@@ -120,7 +122,7 @@
             </div>
         </div>
 
-        @include('academic.partials.delete-modal', [
+        @include('partials.delete-modal', [
             'id' => 'deleteSection' . $section->id,
             'action' => route('sections.destroy', $section),
             'message' => 'هل أنت متأكد من حذف الفصل: ' . $section->name . ' (' . $section->classroom->name . ')؟',

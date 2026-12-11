@@ -8,5 +8,6 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(UsersSeeder::class);
         $this->call(AcademicStructureSeeder::class);
+        $this->call(TeachersSeeder::class);
     }
 }

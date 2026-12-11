@@ -28,6 +28,10 @@ Route::middleware('auth')->group(function () {
             Route::resource('classrooms', 'ClassroomController')->only(['index', 'store', 'update', 'destroy']);
             Route::resource('sections', 'SectionController')->only(['index', 'store', 'update', 'destroy']);
         });
+
+        Route::namespace('Admin')->group(function () {
+            Route::resource('teachers', 'TeacherController')->except(['show']);
+        });
     });
 
     // Admin + Accountant: fees & payments

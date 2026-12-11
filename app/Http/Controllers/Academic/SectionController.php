@@ -13,7 +13,7 @@ class SectionController extends Controller
     public function index()
     {
         $grades = Grade::with(['classrooms', 'sections' => function ($query) {
-            $query->with('classroom')->orderBy('classroom_id')->orderBy('name');
+            $query->with('classroom', 'teachers.user')->orderBy('classroom_id')->orderBy('name');
         }])->orderBy('id')->get();
 
         return view('academic.sections.index', compact('grades'));

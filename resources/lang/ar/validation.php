@@ -9,7 +9,15 @@ return [
     ],
     'unique' => 'قيمة :attribute مستخدمة مسبقاً.',
     'exists' => 'قيمة :attribute المختارة غير صحيحة.',
-    'boolean' => 'حقل :attribute يجب أن يكون نعم أو لا.',
+    'min' => [
+        'string' => 'حقل :attribute يجب ألا يقل عن :min أحرف.',
+        'numeric' => 'حقل :attribute يجب ألا يقل عن :min.',
+    ],
+    'date' => 'حقل :attribute ليس تاريخاً صحيحاً.',
+    'in' => 'قيمة :attribute المختارة غير صحيحة.',
+    'array' => 'حقل :attribute يجب أن يكون قائمة.',
+    'integer' => 'حقل :attribute يجب أن يكون رقماً صحيحاً.',
+    'boolean' =>'حقل :attribute يجب أن يكون نعم أو لا.',
     'email' => 'حقل :attribute يجب أن يكون بريداً إلكترونياً صحيحاً.',
 
     'custom' => [
@@ -26,5 +34,12 @@ return [
         'status' => 'الحالة',
         'email' => 'البريد الإلكتروني',
         'password' => 'كلمة المرور',
+        'specialization' => 'التخصص',
+        'gender' => 'الجنس',
+        'phone' => 'رقم الهاتف',
+        'joining_date' => 'تاريخ التعيين',
+        'address' => 'العنوان',
+        'sections' => 'الفصول',
+        'sections.*' => 'الفصل',
     ],
 ];

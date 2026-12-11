@@ -25,6 +25,11 @@ class Section extends Model
         return $this->belongsTo(Classroom::class);
     }
 
+    public function teachers()
+    {
+        return $this->belongsToMany(Teacher::class);
+    }
+
     public function scopeActive($query)
     {
         return $query->where('status', true);

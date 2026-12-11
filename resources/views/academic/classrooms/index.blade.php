@@ -5,7 +5,7 @@
 @stop
 
 @section('page-header')
-    @include('academic.partials.page-header', ['title' => 'الصفوف الدراسية'])
+    @include('partials.page-header', ['title' => 'الصفوف الدراسية', 'parent' => 'الهيكل الأكاديمي'])
 @endsection
 
 @section('content')
@@ -105,7 +105,7 @@
         </div>
     </div>
 
-    @include('academic.partials.delete-modal', [
+    @include('partials.delete-modal', [
         'id' => 'deleteClassroom' . $classroom->id,
         'action' => route('classrooms.destroy', $classroom),
         'message' => 'هل أنت متأكد من حذف الصف: ' . $classroom->name . ' (' . $classroom->grade->name . ')؟',

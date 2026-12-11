@@ -35,6 +35,11 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
+    public function teacher()
+    {
+        return $this->hasOne(\App\Models\Teacher::class);
+    }
+
     public function hasRole(...$roles)
     {
         return in_array($this->role, $roles, true);

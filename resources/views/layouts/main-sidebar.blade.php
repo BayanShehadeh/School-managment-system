@@ -27,6 +27,11 @@
                                 <li><a href="{{ route('sections.index') }}">الفصول الدراسية</a></li>
                             </ul>
                         </li>
+
+                        <!-- Teachers -->
+                        <li class="{{ request()->routeIs('teachers.*') ? 'active' : '' }}">
+                            <a href="{{ route('teachers.index') }}"><i class="ti-user"></i><span class="right-nav-text">المعلمون</span></a>
+                        </li>
                     @endif
                 </ul>
             </div>
