@@ -4,6 +4,7 @@ return [
     'required' => 'حقل :attribute مطلوب.',
     'string' => 'حقل :attribute يجب أن يكون نصاً.',
     'max' => [
+        'file' => 'حجم :attribute يجب ألا يتجاوز :max كيلوبايت.',
         'string' => 'حقل :attribute يجب ألا يتجاوز :max حرفاً.',
         'numeric' => 'حقل :attribute يجب ألا يتجاوز :max.',
     ],
@@ -20,6 +21,9 @@ return [
     'array' => 'حقل :attribute يجب أن يكون قائمة.',
     'numeric' => 'حقل :attribute يجب أن يكون رقماً.',
     'regex' => 'صيغة :attribute غير صحيحة.',
+    'file' => 'حقل :attribute يجب أن يكون ملفاً.',
+    'mimes' => 'نوع :attribute غير مسموح. الأنواع المسموحة: :values.',
+    'uploaded' => 'فشل رفع :attribute.',
     'integer' => 'حقل :attribute يجب أن يكون رقماً صحيحاً.',
     'boolean' =>'حقل :attribute يجب أن يكون نعم أو لا.',
     'email' => 'حقل :attribute يجب أن يكون بريداً إلكترونياً صحيحاً.',
@@ -76,5 +80,10 @@ return [
         'paid_at' => 'تاريخ الدفع',
         'method' => 'طريقة الدفع',
         'reference' => 'رقم المرجع',
+        'title' => 'العنوان',
+        'description' => 'الوصف',
+        'file' => 'الملف',
+        'slots' => 'الجدول',
+        'slots.*.*.subject' => 'المادة',
     ],
 ];

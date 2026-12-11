@@ -18,6 +18,11 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', 'DashboardController')->name('dashboard');
 
+    // Library: everyone signed in; what they see is limited to their sections in the controller.
+    Route::get('library', 'LibraryController@index')->name('library.index')->middleware('role:admin,teacher,student,parent');
+    Route::get('library/{file}/download', 'LibraryController@download')->name('library.download')->middleware('role:admin,teacher,student,parent');
+    Route::get('timetable', 'TimetableController@mine')->name('timetable.mine')->middleware('role:teacher,student,parent');
+
     // Admin: academic structure, students, teachers, users
     Route::middleware('role:admin')->group(function () {
 
@@ -28,6 +33,9 @@ Route::middleware('auth')->group(function () {
             Route::resource('classrooms', 'ClassroomController')->only(['index', 'store', 'update', 'destroy']);
             Route::resource('sections', 'SectionController')->only(['index', 'store', 'update', 'destroy']);
         });
+
+        Route::get('timetable/manage', 'TimetableController@edit')->name('timetable.edit');
+        Route::put('timetable/{section}', 'TimetableController@update')->name('timetable.update');
 
         Route::namespace('Admin')->group(function () {
             Route::resource('teachers', 'TeacherController')->except(['show']);
@@ -48,12 +56,15 @@ Route::middleware('auth')->group(function () {
         Route::delete('payments/{payment}', 'PaymentController@destroy')->name('payments.destroy');
     });
 
-    // Teacher: library uploads, timetable
+    // Admin + Teacher: attendance, library uploads
     Route::middleware('role:admin,teacher')->group(function () {
         // Teachers are further limited to their own sections inside the controller.
         Route::get('attendance', 'AttendanceController@index')->name('attendance.index');
         Route::post('attendance', 'AttendanceController@store')->name('attendance.store');
         Route::get('attendance/report', 'AttendanceController@report')->name('attendance.report');
+
+        Route::post('library', 'LibraryController@store')->name('library.store');
+        Route::delete('library/{file}', 'LibraryController@destroy')->name('library.destroy');
     });
 
     // Teacher portal

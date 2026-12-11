@@ -28,6 +28,11 @@ class Teacher extends Model
         return $this->belongsToMany(Section::class);
     }
 
+    public function timetable()
+    {
+        return $this->hasMany(TimetableEntry::class);
+    }
+
     public function getGenderNameAttribute()
     {
         return self::GENDERS[$this->gender] ?? $this->gender;

@@ -9,11 +9,24 @@
                         <a href="{{ route('dashboard') }}"><i class="ti-home"></i><span class="right-nav-text">لوحة التحكم</span></a>
                     </li>
 
+                    @if (auth()->user()->hasRole('admin', 'teacher', 'student', 'parent'))
+                    <!-- Library (everyone; content limited to the user's sections) -->
+                    <li class="{{ request()->routeIs('library.*') ? 'active' : '' }}">
+                        <a href="{{ route('library.index') }}"><i class="ti-book"></i><span class="right-nav-text">المكتبة</span></a>
+                    </li>
+                    @endif
+
+                    @if (auth()->user()->hasRole('teacher', 'student', 'parent'))
+                        <li class="{{ request()->routeIs('timetable.mine') ? 'active' : '' }}">
+                            <a href="{{ route('timetable.mine') }}"><i class="ti-calendar"></i><span class="right-nav-text">الجدول الدراسي</span></a>
+                        </li>
+                    @endif
+
                     @if (auth()->user()->isAdmin())
                         <li class="mt-10 mb-10 text-muted pl-4 font-medium menu-title">الإدارة</li>
 
                         <!-- Academic structure -->
-                        @php($academicOpen = request()->routeIs('grades.*', 'classrooms.*', 'sections.*'))
+                        @php($academicOpen = request()->routeIs('grades.*', 'classrooms.*', 'sections.*', 'timetable.edit'))
                         <li>
                             <a href="javascript:void(0);" data-toggle="collapse" data-target="#academic-menu"
                                 aria-expanded="{{ $academicOpen ? 'true' : 'false' }}">
@@ -25,6 +38,7 @@
                                 <li><a href="{{ route('grades.index') }}">المراحل الدراسية</a></li>
                                 <li><a href="{{ route('classrooms.index') }}">الصفوف الدراسية</a></li>
                                 <li><a href="{{ route('sections.index') }}">الفصول الدراسية</a></li>
+                                <li><a href="{{ route('timetable.edit') }}">الجدول الدراسي</a></li>
                             </ul>
                         </li>
 

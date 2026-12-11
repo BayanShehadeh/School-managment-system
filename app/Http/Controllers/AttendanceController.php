@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Attendance;
-use App\Models\Section;
+use App\Http\Controllers\Concerns\ScopesSectionsToUser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -15,6 +15,8 @@ use Illuminate\Validation\Rule;
  */
 class AttendanceController extends Controller
 {
+    use ScopesSectionsToUser;
+
     /**
      * Section/date picker, and the sheet for the chosen section and day.
      */
@@ -108,22 +110,6 @@ class AttendanceController extends Controller
         }
 
         return view('attendance.report', compact('sections', 'section', 'month', 'rows', 'days'));
-    }
-
-    /**
-     * Admins see every section; teachers only their own.
-     */
-    private function allowedSections(Request $request)
-    {
-        $user = $request->user();
-
-        $query = $user->isAdmin()
-            ? Section::query()
-            : optional($user->teacher)->sections() ?? Section::whereRaw('1 = 0');
-
-        return $query->with('grade', 'classroom')
-            ->orderBy('sections.grade_id')->orderBy('sections.classroom_id')->orderBy('sections.name')
-            ->get();
     }
 
     private function parseDate($value)

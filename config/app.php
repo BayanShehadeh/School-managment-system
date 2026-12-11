@@ -21,6 +21,9 @@ return [
     // Currency label shown next to amounts.
     'currency' => env('APP_CURRENCY', 'د.أ'),
 
+    // Lessons per school day in the timetable.
+    'periods' => env('APP_PERIODS', 7),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment
